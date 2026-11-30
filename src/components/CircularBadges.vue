@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { Motion } from 'motion-v';
-import { ChevronLeft, ChevronRight, ExternalLink, FileText, QrCode } from 'lucide-vue-next';
+import { BadgeCheck, ChevronLeft, ChevronRight, ExternalLink, FileText, QrCode } from 'lucide-vue-next';
 import { badges, verifiedCerts, LINKS, type Lang } from '../data/portfolio';
 import qrAtestados from '../assets/qr-atestados.svg';
 
@@ -116,10 +116,10 @@ function onPointerUp(e: PointerEvent) {
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
         <div>
           <h2 class="font-serif text-[2.1rem] sm:text-5xl font-semibold text-[#F5F5F7] tracking-[-0.02em]">
-            {{ lang === 'es' ? 'Insignias y certificaciones' : 'Badges & certifications' }}
+            {{ lang === 'es' ? 'Certificaciones e insignias' : 'Certifications & badges' }}
           </h2>
           <p class="mt-3 text-lg text-[#D4D6DC]">
-            {{ lang === 'es' ? 'Arrastrá o hacé clic en las tarjetas para girar el carrusel 3D.' : 'Drag or click side cards to spin the 3D carousel.' }}
+            {{ lang === 'es' ? 'Cada credencial se puede verificar en el sitio oficial del emisor.' : 'Every credential can be verified on the issuer’s official site.' }}
           </p>
         </div>
 
@@ -132,6 +132,52 @@ function onPointerUp(e: PointerEvent) {
           <span>{{ lang === 'es' ? 'Título y dossier en Drive' : 'Degree & dossier on Drive' }}</span>
           <ExternalLink class="w-4 h-4" />
         </a>
+      </div>
+
+      <!-- Certifications: the heavier credentials, shown first -->
+      <div class="space-y-6">
+        <div class="flex items-baseline justify-between gap-4 border-b border-white/10 pb-4">
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[#F5F5F7]">
+            {{ lang === 'es' ? 'Certificaciones' : 'Certifications' }}
+          </h3>
+          <span class="font-mono text-sm text-[#A9ADB8] tabular-nums">{{ verifiedCerts.length }}</span>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Motion
+            v-for="(cert, idx) in verifiedCerts"
+            :key="cert.name"
+            as="a"
+            :initial="{ opacity: 0, y: 22 }"
+            :while-in-view="{ opacity: 1, y: 0 }"
+            :in-view-options="{ once: true, amount: 0.5 }"
+            :transition="{ duration: 0.55, delay: idx * 0.09, ease: [0.22, 1, 0.36, 1] }"
+            :href="cert.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex flex-col gap-5 rounded-2xl border border-[#E0B252]/30 bg-[#12141A]/90 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.45)] transition-colors hover:border-[#E0B252]/70"
+          >
+            <BadgeCheck class="h-7 w-7 text-[#E0B252]" aria-hidden="true" />
+            <div class="flex-1">
+              <h4 class="text-lg font-semibold text-[#F5F5F7] leading-snug text-balance">{{ cert.name }}</h4>
+              <p class="mt-1.5 text-sm text-[#D4D6DC]">{{ cert.issuer }}</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E0B252] group-hover:text-[#F2CB78]">
+              {{ lang === 'es' ? 'Verificar credencial' : 'Verify credential' }}
+              <ExternalLink class="w-3.5 h-3.5" />
+            </span>
+          </Motion>
+        </div>
+      </div>
+
+      <!-- Badges: digital micro-credentials, explored in the 3D carousel -->
+      <div class="flex flex-col gap-1.5 border-b border-white/10 pb-4 pt-8 sm:flex-row sm:items-baseline sm:justify-between">
+        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[#F5F5F7]">
+          {{ lang === 'es' ? 'Insignias digitales' : 'Digital badges' }}
+        </h3>
+        <p class="text-sm text-[#A9ADB8]">
+          {{ lang === 'es' ? 'Google Cloud e IRSI CERT · arrastrá o tocá para girar' : 'Google Cloud & IRSI CERT · drag or tap to spin' }}
+        </p>
       </div>
 
       <!-- Controls -->
@@ -241,32 +287,6 @@ function onPointerUp(e: PointerEvent) {
           {{ lang === 'es' ? 'Verificar credencial oficial' : 'Verify official credential' }}
           <ExternalLink class="w-3.5 h-3.5" />
         </a>
-      </div>
-
-      <!-- Verified Certifications Row -->
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 pt-4">
-        <Motion
-          v-for="(cert, idx) in verifiedCerts"
-          :key="cert.name"
-          as="a"
-          :initial="{ opacity: 0, y: 22 }"
-          :while-in-view="{ opacity: 1, y: 0 }"
-          :in-view-options="{ once: true, amount: 0.5 }"
-          :transition="{ duration: 0.55, delay: idx * 0.09, ease: [0.22, 1, 0.36, 1] }"
-          :href="cert.url"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-2xl border border-white/12 bg-[#0A0B0E]/88 backdrop-blur-sm p-5 hover:border-[#E0B252]/60 transition-colors flex flex-col justify-between gap-4"
-        >
-          <div>
-            <h4 class="text-base font-semibold text-[#F5F5F7] leading-snug">{{ cert.name }}</h4>
-            <p class="mt-1.5 text-sm text-[#D4D6DC]">{{ cert.issuer }}</p>
-          </div>
-          <span class="inline-flex items-center gap-1.5 text-sm font-medium text-[#E0B252]">
-            {{ lang === 'es' ? 'Verificar' : 'Verify' }}
-            <ExternalLink class="w-3.5 h-3.5" />
-          </span>
-        </Motion>
       </div>
 
       <!-- Prominent Scannable QR Dossier Card (Degree & Attestations) -->

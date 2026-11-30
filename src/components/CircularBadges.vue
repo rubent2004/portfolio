@@ -115,7 +115,7 @@ function onPointerUp(e: PointerEvent) {
     >
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
         <div>
-          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-[#F5F5F7] tracking-[-0.02em]">
+          <h2 class="font-serif text-[2.1rem] sm:text-5xl font-semibold text-[#F5F5F7] tracking-[-0.02em]">
             {{ lang === 'es' ? 'Insignias y certificaciones' : 'Badges & certifications' }}
           </h2>
           <p class="mt-3 text-lg text-[#D4D6DC]">
@@ -136,13 +136,13 @@ function onPointerUp(e: PointerEvent) {
 
       <!-- Controls -->
       <div class="flex flex-wrap items-center justify-between gap-4">
-        <div class="inline-flex flex-wrap gap-1.5 rounded-2xl border border-white/12 bg-[#0A0B0E] p-1.5" role="tablist">
+        <div class="inline-flex max-w-full gap-1.5 overflow-x-auto rounded-2xl border border-white/12 bg-[#0A0B0E] p-1.5 [scrollbar-width:none]" role="tablist">
           <button
             type="button"
             role="tab"
             :aria-selected="filter === 'all'"
             @click="setFilter('all')"
-            class="min-h-[40px] rounded-xl px-4 py-2 text-sm font-medium transition-colors cursor-pointer"
+            class="min-h-[40px] shrink-0 whitespace-nowrap rounded-xl px-3.5 sm:px-4 py-2 text-sm font-medium transition-colors cursor-pointer"
             :class="filter === 'all' ? 'bg-[#E0B252] text-[#0A0B0E] font-semibold' : 'text-[#D4D6DC] hover:text-white'"
           >
             {{ lang === 'es' ? `Todas (${badges.length})` : `All (${badges.length})` }}
@@ -152,7 +152,7 @@ function onPointerUp(e: PointerEvent) {
             role="tab"
             :aria-selected="filter === 'Google Cloud'"
             @click="setFilter('Google Cloud')"
-            class="min-h-[40px] rounded-xl px-4 py-2 text-sm font-medium transition-colors cursor-pointer"
+            class="min-h-[40px] shrink-0 whitespace-nowrap rounded-xl px-3.5 sm:px-4 py-2 text-sm font-medium transition-colors cursor-pointer"
             :class="filter === 'Google Cloud' ? 'bg-[#E0B252] text-[#0A0B0E] font-semibold' : 'text-[#D4D6DC] hover:text-white'"
           >
             Google Cloud (5)
@@ -162,7 +162,7 @@ function onPointerUp(e: PointerEvent) {
             role="tab"
             :aria-selected="filter === 'IRSI'"
             @click="setFilter('IRSI')"
-            class="min-h-[40px] rounded-xl px-4 py-2 text-sm font-medium transition-colors cursor-pointer"
+            class="min-h-[40px] shrink-0 whitespace-nowrap rounded-xl px-3.5 sm:px-4 py-2 text-sm font-medium transition-colors cursor-pointer"
             :class="filter === 'IRSI' ? 'bg-[#E0B252] text-[#0A0B0E] font-semibold' : 'text-[#D4D6DC] hover:text-white'"
           >
             IRSI CERT (9)
@@ -245,9 +245,14 @@ function onPointerUp(e: PointerEvent) {
 
       <!-- Verified Certifications Row -->
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 pt-4">
-        <a
-          v-for="cert in verifiedCerts"
+        <Motion
+          v-for="(cert, idx) in verifiedCerts"
           :key="cert.name"
+          as="a"
+          :initial="{ opacity: 0, y: 22 }"
+          :while-in-view="{ opacity: 1, y: 0 }"
+          :in-view-options="{ once: true, amount: 0.5 }"
+          :transition="{ duration: 0.55, delay: idx * 0.09, ease: [0.22, 1, 0.36, 1] }"
           :href="cert.url"
           target="_blank"
           rel="noopener noreferrer"
@@ -261,11 +266,17 @@ function onPointerUp(e: PointerEvent) {
             {{ lang === 'es' ? 'Verificar' : 'Verify' }}
             <ExternalLink class="w-3.5 h-3.5" />
           </span>
-        </a>
+        </Motion>
       </div>
 
       <!-- Prominent Scannable QR Dossier Card (Degree & Attestations) -->
-      <div class="mt-8 rounded-3xl border border-[#E0B252]/40 bg-[#0A0B0E]/88 p-7 sm:p-10 backdrop-blur-md shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
+      <Motion
+        :initial="{ opacity: 0, y: 32, scale: 0.98 }"
+        :while-in-view="{ opacity: 1, y: 0, scale: 1 }"
+        :in-view-options="{ once: true, amount: 0.35 }"
+        :transition="{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }"
+        class="mt-8 rounded-3xl border border-[#E0B252]/40 bg-[#0A0B0E]/88 p-7 sm:p-10 shadow-[0_24px_70px_rgba(0,0,0,0.65)]"
+      >
         <div class="grid gap-8 lg:grid-cols-12 items-center">
           <div class="lg:col-span-4 flex justify-center">
             <a
@@ -325,7 +336,7 @@ function onPointerUp(e: PointerEvent) {
             </div>
           </div>
         </div>
-      </div>
+      </Motion>
     </Motion>
   </section>
 </template>

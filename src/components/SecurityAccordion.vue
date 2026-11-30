@@ -53,7 +53,7 @@ function openLab(idx: number) {
             IRSI CERT · CLLMSE
           </span>
 
-          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-[#F5F5F7] tracking-[-0.02em] leading-[1.08]">
+          <h2 class="font-serif text-[2.1rem] sm:text-5xl font-semibold text-[#F5F5F7] tracking-[-0.02em] leading-[1.08]">
             {{ lang === 'es' ? 'Ciberseguridad práctica' : 'Hands-on cybersecurity' }}
           </h2>
 
@@ -66,7 +66,7 @@ function openLab(idx: number) {
           </p>
 
           <!-- Scroll index: highlights the lab in view -->
-          <ol class="pt-4 border-t border-white/10 space-y-1 text-sm">
+          <ol class="hidden lg:block pt-4 border-t border-white/10 space-y-1 text-sm">
             <li v-for="(lab, idx) in socLabs" :key="lab.id">
               <button
                 type="button"
@@ -92,7 +92,7 @@ function openLab(idx: number) {
         </Motion>
 
         <!-- Right 8 cols: Progressive Scroll-Unfurling Lab Showcase -->
-        <div class="lg:col-span-8 space-y-12">
+        <div class="lg:col-span-8 space-y-8 sm:space-y-12">
           <Motion
             v-for="(lab, idx) in socLabs"
             :key="lab.id"
@@ -111,7 +111,7 @@ function openLab(idx: number) {
               <button
                 type="button"
                 @click="openLab(idx)"
-                class="relative block w-full aspect-[16/9] bg-[#07080A] overflow-hidden p-3 sm:p-4 cursor-pointer text-left"
+                class="relative block w-full aspect-[16/9] bg-[#07080A] overflow-hidden p-2 sm:p-4 cursor-pointer text-left"
               >
                 <img
                   :src="lab.src"
@@ -126,16 +126,16 @@ function openLab(idx: number) {
               </button>
 
               <!-- Minimal Editorial Caption -->
-              <div class="border-t border-white/10 px-6 py-5 sm:px-7 sm:py-6 space-y-1.5">
+              <div class="border-t border-white/10 px-5 py-4 sm:px-7 sm:py-6 space-y-1.5">
                 <div class="flex items-center gap-2.5 font-mono text-xs text-[#E0B252]">
                   <span>0{{ idx + 1 }}</span>
                   <span class="text-white/25">·</span>
                   <span>{{ lab.tool }}</span>
                 </div>
-                <h3 class="font-serif text-2xl font-semibold text-[#F5F5F7]">
+                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-[#F5F5F7]">
                   {{ lab.title[lang] }}
                 </h3>
-                <p class="text-base text-[#D4D6DC] leading-relaxed">
+                <p class="text-[0.95rem] sm:text-base text-[#D4D6DC] leading-relaxed">
                   {{ lab.desc[lang] }}
                 </p>
               </div>

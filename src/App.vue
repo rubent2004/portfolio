@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch, onMounted, onUnmounted } from 'vue';
-import { Menu, X } from 'lucide-vue-next';
+import { ArrowUp, Menu, X } from 'lucide-vue-next';
 import type { Lang } from './data/portfolio';
 import HeroSection from './components/HeroSection.vue';
 import LogoLoop from './components/LogoLoop.vue';
@@ -29,6 +29,9 @@ const navItems = [
 
 // Header hides while scrolling down and returns on any upward scroll.
 const headerHidden = ref(false);
+// Floating back-to-top: appears after the first screen and shows reading progress
+const showBackToTop = ref(false);
+const pageProgress = ref(0);
 let lastY = 0;
 let ticking = false;
 
@@ -39,6 +42,9 @@ function updateHeader() {
   else if (delta > 6) headerHidden.value = true;
   else if (delta < -6) headerHidden.value = false;
   if (Math.abs(delta) > 6 || y < 120) lastY = y;
+  showBackToTop.value = y > window.innerHeight * 0.9;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  pageProgress.value = max > 0 ? Math.min(1, y / max) : 0;
   ticking = false;
 }
 
@@ -59,6 +65,11 @@ onMounted(() => {
 });
 
 onUnmounted(() => window.removeEventListener('scroll', onScroll));
+
+function backToTop() {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+}
 
 function openLightbox(payload: LightboxPayload) {
   lightboxPayload.value = payload;
@@ -165,6 +176,32 @@ function openLightbox(payload: LightboxPayload) {
     <CircularBadges :lang="lang" />
     <ContactSection :lang="lang" />
   </main>
+
+  <button
+    type="button"
+    @click="backToTop"
+    :aria-label="lang === 'es' ? 'Volver al inicio' : 'Back to top'"
+    :tabindex="showBackToTop ? 0 : -1"
+    class="group fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-30 grid h-12 w-12 place-items-center rounded-full bg-[#0A0B0E]/90 text-[#E0B252] shadow-[0_10px_30px_rgba(0,0,0,0.55)] backdrop-blur-md transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#F2CB78] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0B252] cursor-pointer sm:bottom-8 sm:right-8 sm:h-13 sm:w-13"
+    :class="showBackToTop ? 'opacity-100 translate-y-0' : 'pointer-events-none opacity-0 translate-y-3'"
+  >
+    <!-- Progress ring: how far through the page the visitor is -->
+    <svg class="absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+      <circle
+        cx="24"
+        cy="24"
+        r="22"
+        fill="none"
+        stroke="#E0B252"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        :stroke-dasharray="138.23"
+        :stroke-dashoffset="138.23 * (1 - pageProgress)"
+      />
+    </svg>
+    <ArrowUp class="relative h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5" />
+  </button>
 
   <LightboxViewer :payload="lightboxPayload" @close="lightboxPayload = null" />
 </template>

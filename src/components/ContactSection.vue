@@ -48,7 +48,7 @@ async function copyEmail() {
       :transition="{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }"
       class="relative z-10 mx-auto max-w-6xl px-5 sm:px-8"
     >
-      <div class="grid gap-10 lg:grid-cols-12 items-center rounded-3xl border border-white/12 bg-[#0A0B0E]/75 p-8 sm:p-12 backdrop-blur-md">
+      <div class="grid gap-10 lg:grid-cols-12 items-center rounded-3xl border border-white/12 bg-[#0A0B0E]/75 p-6 sm:p-12 backdrop-blur-md">
         <!-- Executive Portrait (Rubén's crisp headshot) -->
         <div class="lg:col-span-4 flex justify-center">
           <div class="relative w-56 sm:w-64 aspect-[4/5] overflow-hidden rounded-2xl border border-[#E0B252]/45 shadow-[0_24px_60px_rgba(0,0,0,0.7)]">
@@ -74,10 +74,10 @@ async function copyEmail() {
             }}
           </p>
 
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+          <div class="grid grid-cols-2 gap-2.5 pt-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-3.5 lg:justify-start">
             <a
               :href="`mailto:${LINKS.email}`"
-              class="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#E0B252] px-6 py-3 text-base font-semibold text-[#0A0B0E] hover:bg-[#F2CB78] transition-colors"
+              class="col-span-2 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#E0B252] px-5 py-3 text-[0.95rem] sm:text-base font-semibold text-[#0A0B0E] hover:bg-[#F2CB78] transition-colors"
             >
               <Mail class="w-4 h-4" />
               {{ LINKS.email }}
@@ -86,18 +86,18 @@ async function copyEmail() {
             <button
               type="button"
               @click="copyEmail"
-              class="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/25 bg-[#0A0B0E]/80 px-5 py-3 text-base font-medium text-[#F5F5F7] hover:border-[#E0B252] hover:text-[#E0B252] transition-colors cursor-pointer"
+              class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-[#0A0B0E]/80 px-4 py-3 text-[0.95rem] sm:text-base font-medium text-[#F5F5F7] hover:border-[#E0B252] hover:text-[#E0B252] transition-colors cursor-pointer"
             >
               <Check v-if="copied" class="w-4 h-4 text-emerald-400" />
               <Copy v-else class="w-4 h-4" />
-              <span>{{ copied ? (lang === 'es' ? 'Copiado' : 'Copied') : (lang === 'es' ? 'Copiar correo' : 'Copy email') }}</span>
+              <span class="whitespace-nowrap">{{ copied ? (lang === 'es' ? 'Copiado' : 'Copied') : (lang === 'es' ? 'Copiar' : 'Copy') }}<span v-if="!copied" class="hidden sm:inline">{{ lang === 'es' ? ' correo' : ' email' }}</span></span>
             </button>
 
             <a
               :href="LINKS.linkedin"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/25 bg-[#0A0B0E]/80 px-5 py-3 text-base font-medium text-[#F5F5F7] hover:border-[#E0B252] hover:text-[#E0B252] transition-colors"
+              class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-[#0A0B0E]/80 px-4 py-3 text-[0.95rem] sm:text-base font-medium text-[#F5F5F7] hover:border-[#E0B252] hover:text-[#E0B252] transition-colors"
             >
               LinkedIn
               <ExternalLink class="w-4 h-4" />
@@ -107,7 +107,7 @@ async function copyEmail() {
               :href="LINKS.github"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/25 bg-[#0A0B0E]/80 px-5 py-3 text-base font-medium text-[#F5F5F7] hover:border-[#E0B252] hover:text-[#E0B252] transition-colors"
+              class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-[#0A0B0E]/80 px-4 py-3 text-[0.95rem] sm:text-base font-medium text-[#F5F5F7] hover:border-[#E0B252] hover:text-[#E0B252] transition-colors"
             >
               GitHub
               <ExternalLink class="w-4 h-4" />
@@ -117,7 +117,7 @@ async function copyEmail() {
               :href="LINKS.cv"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-[#E0B252]/55 bg-[#0A0B0E]/80 px-5 py-3 text-base font-medium text-[#E0B252] hover:bg-[#E0B252]/15 transition-colors"
+              class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#E0B252]/55 bg-[#0A0B0E]/80 px-4 py-3 text-[0.95rem] sm:text-base font-medium text-[#E0B252] hover:bg-[#E0B252]/15 transition-colors"
             >
               <FileText class="w-4 h-4" />
               {{ lang === 'es' ? 'CV' : 'Resume' }}
@@ -149,8 +149,8 @@ async function copyEmail() {
           </p>
         </div>
 
-        <!-- Navigation -->
-        <div class="md:col-span-3 space-y-3">
+        <!-- Navigation (the header menu covers this on phones) -->
+        <div class="hidden md:block md:col-span-3 space-y-3">
           <h3 class="text-sm font-semibold uppercase tracking-wider text-[#F5F5F7]">
             {{ lang === 'es' ? 'Navegación' : 'Navigation' }}
           </h3>

@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Playfair Display Variable", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
   --color-void: #0A0B0E;
   --color-surface: #12141A;
   --color-elevated: #1A1D26;
@@ -19,8 +19,14 @@ html {
   background-color: #0A0B0E;
   color: #F5F5F7;
   font-family: var(--font-sans);
-  font-size: 17px;
+  font-size: 16px;
   scroll-padding-top: 5.5rem;
+}
+
+@media (min-width: 640px) {
+  html {
+    font-size: 17px;
+  }
 }
 
 @media (min-width: 1024px) {

@@ -69,7 +69,7 @@ function dockLift(idx: number) {
     <!-- Content sits cleanly in left 7 columns on desktop so Rubén's portrait on the right is 100% unobstructed -->
     <div class="lg:max-w-[58%] space-y-8">
       <div>
-        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-[#F5F5F7] tracking-[-0.02em]">
+        <h2 class="font-serif text-[2.1rem] sm:text-5xl font-semibold text-[#F5F5F7] tracking-[-0.02em]">
           {{ lang === 'es' ? 'Herramientas que uso' : 'Tools I build with' }}
         </h2>
         <p class="mt-3 text-lg text-[#D4D6DC]">
@@ -82,7 +82,7 @@ function dockLift(idx: number) {
       </div>
 
       <!-- Domain Selector Tabs -->
-      <div class="inline-flex flex-wrap gap-1.5 rounded-2xl border border-white/12 bg-[#12141A]/90 p-1.5 backdrop-blur-md" role="tablist">
+      <div class="-mx-5 flex gap-1.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:inline-flex sm:flex-wrap sm:rounded-2xl sm:border sm:border-white/12 sm:bg-[#12141A]/90 sm:p-1.5 sm:backdrop-blur-md" role="tablist">
         <button
           v-for="group in techGroups"
           :key="group.id"
@@ -90,11 +90,11 @@ function dockLift(idx: number) {
           role="tab"
           :aria-selected="activeGroupId === group.id"
           @click="selectGroup(group.id)"
-          class="min-h-[42px] rounded-xl px-4 py-2 text-sm font-medium transition-colors cursor-pointer"
+          class="min-h-[42px] shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-sm font-medium transition-colors cursor-pointer"
           :class="
             activeGroupId === group.id
               ? 'bg-[#E0B252] text-[#0A0B0E] font-semibold'
-              : 'text-[#D4D6DC] hover:text-white'
+              : 'border border-white/12 text-[#D4D6DC] hover:text-white sm:border-transparent'
           "
         >
           {{ group.label[lang] }}
@@ -104,7 +104,7 @@ function dockLift(idx: number) {
       <!-- Interactive Plain-Language Spotlight Card -->
       <div
         aria-live="polite"
-        class="min-h-[152px] rounded-3xl border border-[#E0B252]/30 bg-[#12141A]/92 p-7 sm:p-8 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center gap-6"
+        class="min-h-[132px] sm:min-h-[152px] rounded-3xl border border-[#E0B252]/30 bg-[#12141A]/92 p-5 sm:p-8 backdrop-blur-md flex items-center gap-6"
       >
         <AnimatePresence mode="wait">
           <Motion
@@ -113,13 +113,13 @@ function dockLift(idx: number) {
             :animate="{ opacity: 1, y: 0 }"
             :exit="{ opacity: 0, y: -8 }"
             :transition="{ duration: 0.2 }"
-            class="flex flex-col sm:flex-row items-start sm:items-center gap-6 w-full"
+            class="flex items-start sm:items-center gap-4 sm:gap-6 w-full"
           >
-            <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[#E0B252]/40 bg-[#0A0B0E]">
-              <TechIcon :slug="selected.slug" class="w-9 h-9" />
+            <div class="flex h-12 w-12 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-2xl border border-[#E0B252]/40 bg-[#0A0B0E]">
+              <TechIcon :slug="selected.slug" class="w-7 h-7 sm:w-9 sm:h-9" />
             </div>
             <div class="space-y-1.5">
-              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[#F5F5F7]">
+              <h3 class="font-serif text-xl sm:text-3xl font-semibold text-[#F5F5F7]">
                 {{ selected.name }}
               </h3>
               <p class="text-base sm:text-lg text-[#D4D6DC] leading-relaxed">

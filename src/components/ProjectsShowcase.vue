@@ -118,7 +118,7 @@ function inspectProject(project: ProjectItem, forceVideo = false) {
           <component
             :is="gIdx === 0 ? 'h2' : 'h3'"
             class="font-serif font-semibold text-[#F5F5F7] tracking-[-0.02em] leading-[1.08]"
-            :class="gIdx === 0 ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl'"
+            :class="gIdx === 0 ? 'text-[2.1rem] sm:text-5xl' : 'text-[1.85rem] sm:text-4xl'"
           >
             {{ group.title }}
           </component>
@@ -148,7 +148,7 @@ function inspectProject(project: ProjectItem, forceVideo = false) {
         </Motion>
 
         <!-- Right 8 cols: project cards that unfurl on scroll -->
-        <div class="min-w-0 lg:col-span-8 space-y-12">
+        <div class="min-w-0 lg:col-span-8 space-y-8 sm:space-y-12">
           <Motion
             v-for="(project, idx) in group.items"
             :key="project.id"
@@ -218,7 +218,7 @@ function inspectProject(project: ProjectItem, forceVideo = false) {
                 type="button"
                 @click="inspectProject(project, Boolean(project.video))"
                 :aria-label="`${project.video ? (lang === 'es' ? 'Reproducir demo' : 'Play demo') : (lang === 'es' ? 'Ampliar' : 'Inspect')}: ${project.title}`"
-                class="relative block w-full aspect-[16/10] overflow-hidden bg-[#07080A] p-3 sm:p-4 cursor-pointer text-left"
+                class="relative block w-full aspect-[16/10] overflow-hidden bg-[#07080A] p-2 sm:p-4 cursor-pointer text-left"
               >
                 <AnimatePresence mode="wait">
                   <Motion
@@ -257,12 +257,12 @@ function inspectProject(project: ProjectItem, forceVideo = false) {
               </button>
 
               <!-- Editorial caption -->
-              <div class="border-t border-white/10 px-6 py-5 sm:px-7 sm:py-6 space-y-2">
+              <div class="border-t border-white/10 px-5 py-4 sm:px-7 sm:py-6 space-y-2">
                 <p class="text-sm font-medium text-[#E0B252]">{{ project.tag[lang] }}</p>
-                <h3 class="font-serif text-2xl sm:text-[1.75rem] font-semibold text-[#F5F5F7] text-balance">
+                <h3 class="font-serif text-xl sm:text-[1.75rem] font-semibold text-[#F5F5F7] text-balance">
                   {{ project.title }}
                 </h3>
-                <p class="text-base text-[#D4D6DC] leading-relaxed">{{ project.oneLiner[lang] }}</p>
+                <p class="text-[0.95rem] sm:text-base text-[#D4D6DC] leading-relaxed">{{ project.oneLiner[lang] }}</p>
                 <p class="pt-2 font-mono text-xs text-[#A9ADB8]">{{ project.stack.join(' · ') }}</p>
               </div>
             </article>

@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import { ref } from 'vue';
 import { Motion } from 'motion-v';
 import { ArrowUpRight, ShieldCheck } from 'lucide-vue-next';
 import { socLabs, type Lang } from '../data/portfolio';
 import type { LightboxPayload } from './LightboxViewer.vue';
+import ScrollBackdrop from './ScrollBackdrop.vue';
+import { useScrollSpy } from '../composables/useScrollSpy';
 
 const props = defineProps<{
   lang: Lang;
@@ -11,6 +14,16 @@ const props = defineProps<{
 const emit = defineEmits<{
   openLightbox: [payload: LightboxPayload];
 }>();
+
+const sectionRef = ref<HTMLElement | null>(null);
+const activeIdx = useScrollSpy(sectionRef);
+const labImages = socLabs.map((lab) => lab.src);
+
+function scrollToLab(idx: number) {
+  sectionRef.value
+    ?.querySelector(`[data-spy-index="${idx}"]`)
+    ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
 
 function openLab(idx: number) {
   const lab = socLabs[idx];
@@ -23,8 +36,9 @@ function openLab(idx: number) {
 </script>
 
 <template>
-  <section id="ciberseguridad" class="border-y border-white/10 bg-[#0E1016] py-24 lg:py-32">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+  <section id="ciberseguridad" ref="sectionRef" class="relative overflow-clip border-y border-white/10 py-24 lg:py-32">
+    <ScrollBackdrop :images="labImages" :active="activeIdx" />
+    <div class="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
       <div class="grid gap-14 lg:grid-cols-12 lg:items-start">
         <!-- Left 4 cols: Sticky Editorial Context (calm, zero clutter) -->
         <Motion
@@ -51,15 +65,24 @@ function openLab(idx: number) {
             }}
           </p>
 
-          <!-- Clean Scroll Index -->
-          <ol class="pt-4 border-t border-white/10 space-y-3 text-sm text-[#D4D6DC]">
-            <li
-              v-for="(lab, idx) in socLabs"
-              :key="lab.id"
-              class="flex items-baseline gap-3"
-            >
-              <span class="font-mono text-xs text-[#E0B252]">0{{ idx + 1 }}</span>
-              <span class="font-medium text-[#F5F5F7]">{{ lab.title[lang] }}</span>
+          <!-- Scroll index: highlights the lab in view -->
+          <ol class="pt-4 border-t border-white/10 space-y-1 text-sm">
+            <li v-for="(lab, idx) in socLabs" :key="lab.id">
+              <button
+                type="button"
+                @click="scrollToLab(idx)"
+                :aria-current="activeIdx === idx ? 'true' : undefined"
+                class="group flex w-full items-baseline gap-3 rounded-lg py-1.5 text-left cursor-pointer"
+              >
+                <span
+                  class="font-mono text-xs transition-colors"
+                  :class="activeIdx === idx ? 'text-[#E0B252]' : 'text-[#A9ADB8]'"
+                >0{{ idx + 1 }}</span>
+                <span
+                  class="font-medium transition-colors"
+                  :class="activeIdx === idx ? 'text-[#F5F5F7]' : 'text-[#A9ADB8] group-hover:text-[#F5F5F7]'"
+                >{{ lab.title[lang] }}</span>
+              </button>
             </li>
           </ol>
 
@@ -73,13 +96,17 @@ function openLab(idx: number) {
           <Motion
             v-for="(lab, idx) in socLabs"
             :key="lab.id"
+            :data-spy-index="idx"
             :initial="{ opacity: 0, y: 40, scale: 0.97 }"
             :while-in-view="{ opacity: 1, y: 0, scale: 1 }"
             :in-view-options="{ once: true, amount: 0.18 }"
             :transition="{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }"
-            class="group"
+            class="group scroll-mt-28"
           >
-            <article class="overflow-hidden rounded-2xl border border-white/12 bg-[#12141A] hover:border-[#E0B252]/55 shadow-[0_22px_60px_rgba(0,0,0,0.5)] transition-colors duration-300">
+            <article
+              class="overflow-hidden rounded-2xl border bg-[#12141A]/95 shadow-[0_22px_60px_rgba(0,0,0,0.5)] transition-colors duration-500 hover:border-[#E0B252]/55"
+              :class="activeIdx === idx ? 'border-[#E0B252]/45' : 'border-white/12'"
+            >
               <!-- Uncropped Real Lab Capture -->
               <button
                 type="button"

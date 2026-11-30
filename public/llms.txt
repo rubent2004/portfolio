@@ -1,0 +1,66 @@
+# Rubén Torres
+
+> AI, Backend & Cybersecurity Engineer based in El Salvador. AI Engineer at SARA Robotics (RAG, computer vision, secure Python/Go APIs), SOC/CERT lab operations at IRSI, and author or co-author of 6 IEEE publications. Full name: Rubén Alejandro Torres Sánchez. Systems Engineering degree, UNAB (2026).
+
+The portfolio at https://rubentorres.dev is a single-page app (Spanish by default, English toggle). This file summarizes its content for language models and AI agents.
+
+## Contact
+
+- [Email](mailto:rtorres.plus25@gmail.com): rtorres.plus25@gmail.com
+- [LinkedIn](https://www.linkedin.com/in/rubent2004)
+- [GitHub](https://github.com/rubent2004)
+- [Resume (PDF)](https://drive.google.com/file/d/1SjvBUmwe_JDKsAl0dqNEa3ki5umaY6jU/view?usp=sharing)
+- [Degree and attestations dossier (PDF)](https://drive.google.com/file/d/1Y1eqKkMgTRgxs7yIpxJ-PBU4opq2wlk9/view?usp=sharing)
+
+## Experience
+
+- Artificial Intelligence Engineer — SARA Robotics, San Salvador (Aug 2025 – present): RAG (pgvector + RBAC), YOLO/PyTorch, FastAPI/Django, Docker and Grafana.
+- SOC / CERT Operations — IRSI, Information Risk & Security Institute (Feb 2026 – present): Stellar Cyber XDR, Elastic + Sysmon, Sophos Intercept X and ISO 27001.
+- STEAM Instructor & IEEE Co-author — STEAM Robotics Academy (2025 – present): technical instruction in robotics and applied AI.
+
+## Featured projects
+
+- ArGos — EASM & autonomous pentesting: Go platform auditing attack surfaces with 15 DAST oracles, Sankey flow maps, OWASP/NIST compliance and an AI copilot. Stack: Go, PostgreSQL, pgvector, MCP RBAC, Nuclei. [IEEE paper repository](https://github.com/rubent2004/argos-ieee-paper)
+- [FirstSpot](https://github.com/rubent2004/FirstSpot) — emergency maps: geospatial PostGIS + Leaflet platform prioritizing vulnerable areas in real time for emergency response. Stack: FastAPI, PostGIS, Vue 3, Leaflet.
+- AAFA — in-browser face privacy: open-source TensorFlow.js AI that estimates age and blurs minors' faces locally without uploading video. First-author paper at CONCAPAN XLIV 2026.
+- Genko — MCP gateway & UCP SDK: multi-tenant gateway connecting UCP merchants with AI agents over MCP with exact minor-unit settlement.
+- Community census system: executive dashboard with population pyramid, household registry and automated ID expiration alerts.
+- Industrial telemetry in Grafana: live monitoring of manufacturing sensors over MQTT/Modbus with anomaly detection.
+- Industrial conversational assistant: chatbot wired to RAG pipelines and n8n to query operational logs in natural language.
+- SCARA robot control: kinematics and axis-control UI for automated assembly (IEEE first author).
+
+## Hands-on cybersecurity (IRSI SOC/CERT labs)
+
+- XDR alert correlation (Troj/Remcos) in Stellar Cyber, mapped to MITRE ATT&CK.
+- Endpoint containment and root-cause analysis with Sophos Central / Intercept X.
+- Threat hunting in Elastic Security with Sysmon telemetry (Nmap, Hydra, obfuscated PowerShell).
+- Persistence investigation (T1053), IOC triage (VirusTotal, AbuseIPDB, Talos) and ISO 27001 reporting.
+
+## IEEE and conference publications
+
+- 2026 · First author · CONCAPAN XLIV — AAFA: Age-Aware Face Anonymization for Privacy-Preserving Video Processing
+- 2026 · Co-author · IEEE CONESCAPAN — Prompt Injection Attacks on LLM-Driven Educational Robots: Threat Modeling and Defense Framework
+- 2026 · Co-author · TEMSCON Latam — AI-Driven Decision Support System for Industrial Process Optimization
+- 2025 · First author · IEEE CONESCAPAN Honduras — Design and Construction of a SCARA Robot for Automated Assembly Applications
+- 2025 · Co-author · IEEE LAEDC Guadalajara — Personalizing STEAM Education with AI: The AIBOT Agent of STEAM Robotics Academy
+- 2025 · Co-author · CONCAPAN XLIII El Salvador — Real-Time IIoT Cloud-Based Monitoring and Analytics for Extrusion and Cooling Systems
+
+## Certifications
+
+- [Certified LLM Security Expert (CLLMSE)](https://courses.redteamleaders.com/exam-completion/37149d47228604e0) — Red Team Leaders, 2026
+- [Claude Code in Action](https://verify.skilljar.com/c/8ngd5po6ns2r) — Anthropic, 2026
+- [Técnico en Seguridad Informática (65 h)](https://capacitateparaelempleo.org/verifica/5ba2a11e-a6a2-456c-bea6-4f7896d5c94f/e8e9f3cb-5cea-4efc-9c6b-3edd8d290c24) — Capacítate, 2025
+- ISO 27001 & Forensic Expertise (CSI) — Hacker Mentor, 2026
+- Digital badges: 5 Google Cloud (generative AI, LLMs, responsible AI, Vertex AI prompt design, AI principles) and 9 IRSI CERT (cybersecurity fundamentals, information security, virtualization, networking, Linux, Windows Server, scripting, cloud fundamentals, project management).
+
+## Honors
+
+- Top 10 — OAS Cyber Challenge 2026
+- 1st place — Rally Latam 2026 (FirstSpot)
+
+## Skills
+
+- AI/ML: Python, PyTorch, TensorFlow / TensorFlow.js, LangChain, RAG with pgvector, YOLO / OpenCV, MCP agents
+- Backend & web: Go, FastAPI, Django, Vue 3, TypeScript, PostgreSQL / PostGIS
+- Cloud & DevOps: Docker, Google Cloud, Cloudflare, Grafana, MQTT / IIoT
+- Security: Stellar Cyber XDR, Elastic Security, Sophos Intercept X, Wazuh, MITRE ATT&CK, ISO/IEC 27001, OWASP LLM Top 10

@@ -1,31 +1,31 @@
-import heroPhoto from '../assets/photos/hero.webp';
 import speakerPhoto from '../assets/photos/concapan-speaker.webp';
+import speakerPhotoSmall from '../assets/photos/concapan-speaker-1200.webp';
 import portraitPhoto from '../assets/photos/conference-portrait.webp';
-import executivePhoto from '../assets/photos/executive-portrait.jpg';
+import executivePhoto from '../assets/photos/executive-portrait.webp';
 import sectionBgPhoto from '../assets/photos/seccion-bg.webp';
 
 import argosDash1 from '../assets/projects/argos-dash-1.webp';
 import argosDash2 from '../assets/projects/argos-dash-2.webp';
 import argosDash3 from '../assets/projects/argos-dash-3.webp';
-import argosLogin from '../assets/projects/argos-login.png';
+import argosLogin from '../assets/projects/argos-login.webp';
 import aafaLive from '../assets/projects/aafa-live.webp';
 import firstspotMap from '../assets/projects/firstspot-map.webp';
 import genkoHero from '../assets/projects/genko-hero.webp';
-import censoActualizado from '../assets/projects/censo-actualizado.png';
+import censoActualizado from '../assets/projects/censo-actualizado.webp';
 import grafanaMonitoring from '../assets/projects/grafana-monitoring.webp';
-import chatbotIa from '../assets/projects/chatbot-ia.png';
+import chatbotIa from '../assets/projects/chatbot-ia.webp';
 import scaraRobot from '../assets/projects/scara-robot.webp';
 
-import socStellar from '../assets/projects/soc-stellar.png';
-import socSophos from '../assets/projects/soc-sophos.png';
+import socStellar from '../assets/projects/soc-stellar.webp';
+import socSophos from '../assets/projects/soc-sophos.webp';
 import socElastic from '../assets/projects/soc-elastic.webp';
 import socHunting from '../assets/projects/soc-lab-2.webp';
 
-import googleGenai from '../assets/badges/google-genai.png';
-import googleLlm from '../assets/badges/google-llm.png';
-import googleResponsibleAi from '../assets/badges/google-responsible-ai.png';
-import googleVertexAi from '../assets/badges/google-vertex-ai.png';
-import googleAiPrinciples from '../assets/badges/google-ai-principles.png';
+import googleGenai from '../assets/badges/google-genai.webp';
+import googleLlm from '../assets/badges/google-llm.webp';
+import googleResponsibleAi from '../assets/badges/google-responsible-ai.webp';
+import googleVertexAi from '../assets/badges/google-vertex-ai.webp';
+import googleAiPrinciples from '../assets/badges/google-ai-principles.webp';
 import irsiCiberseguridad from '../assets/badges/irsi-ciberseguridad.webp';
 import irsiRedes from '../assets/badges/irsi-redes.webp';
 import irsiVirtualizacion from '../assets/badges/irsi-virtualizacion.webp';
@@ -39,8 +39,12 @@ import irsiCloud from '../assets/badges/irsi-cloud.webp';
 export type Lang = 'es' | 'en';
 
 export const PHOTOS = {
-  hero: heroPhoto,
+  // Served from /public so index.html can preload the LCP image
+  hero: '/img/hero.webp',
+  heroSmall: '/img/hero-1200.webp',
+  heroXs: '/img/hero-800.webp',
   speaker: speakerPhoto,
+  speakerSmall: speakerPhotoSmall,
   portrait: portraitPhoto,
   executive: executivePhoto,
   sectionBg: sectionBgPhoto,

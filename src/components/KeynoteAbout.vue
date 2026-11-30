@@ -41,6 +41,8 @@ onUnmounted(() => {
       <div class="pointer-events-none absolute inset-0">
         <img
           :src="PHOTOS.speaker"
+          :srcset="`${PHOTOS.speakerSmall} 1200w, ${PHOTOS.speaker} 2400w`"
+          sizes="100vw"
           alt="Rubén Torres presentando su ponencia técnica en IEEE CONCAPAN XLIV 2026"
           loading="lazy"
           class="h-full w-full object-cover object-[20%_68%] lg:object-[16%_62%] opacity-40 lg:opacity-85"

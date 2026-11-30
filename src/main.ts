@@ -1,4 +1,7 @@
 import { createApp } from 'vue';
+import '@fontsource-variable/playfair-display';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/jetbrains-mono';
 import './style.css';
 import App from './App.vue';
 

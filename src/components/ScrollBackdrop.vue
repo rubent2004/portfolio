@@ -11,7 +11,7 @@ defineProps<{
 </script>
 
 <template>
-  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+  <div class="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
     <div class="sticky top-0 h-[100svh] overflow-hidden">
       <img
         v-for="(src, idx) in images"

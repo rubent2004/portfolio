@@ -16,10 +16,12 @@ defineProps<{
     <div class="pointer-events-none absolute inset-x-0 top-0 h-[44svh] overflow-hidden sm:inset-0 sm:h-auto">
       <img
         :src="PHOTOS.hero"
+        :srcset="`${PHOTOS.heroXs} 800w, ${PHOTOS.heroSmall} 1200w, ${PHOTOS.hero} 1672w`"
+        sizes="100vw"
         alt="Rubén Alejandro Torres Sánchez — Ingeniero de Inteligencia Artificial y Ciberseguridad"
         fetchpriority="high"
-        width="1920"
-        height="1080"
+        width="1672"
+        height="941"
         class="h-full w-full object-cover object-[69%_18%] scale-[1.45] origin-[69%_20%] sm:scale-100 sm:object-[72%_8%] lg:object-[75%_10%] opacity-80 sm:opacity-55 lg:opacity-85"
       />
       <div class="absolute inset-0 hidden sm:block bg-gradient-to-r from-[#0A0B0E] via-[#0A0B0E]/88 via-45% to-[#0A0B0E]/15"></div>

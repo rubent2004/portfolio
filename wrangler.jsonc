@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rubentorres-portfolio",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    {
+      "pattern": "rubentorres.dev",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.rubentorres.dev",
+      "custom_domain": true
+    }
+  ]
+}

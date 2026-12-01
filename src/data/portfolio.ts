@@ -65,7 +65,7 @@ export const LINKS = {
 };
 
 export interface ProjectTab {
-  label: string;
+  label: Record<Lang, string>;
   url: string;
   src: string;
   alt: string;
@@ -75,7 +75,7 @@ export interface ProjectItem {
   id: string;
   tag: Record<Lang, string>;
   badge?: Record<Lang, string>;
-  title: string;
+  title: Record<Lang, string>;
   oneLiner: Record<Lang, string>;
   stack: string[];
   tabs: ProjectTab[];
@@ -87,24 +87,24 @@ export const flagshipProjects: ProjectItem[] = [
     id: 'argos',
     tag: { es: 'Ciberseguridad & IA', en: 'Cybersecurity & AI' },
     badge: { es: '4 Pantallas Reales', en: '4 Live Screens' },
-    title: 'ArGos — EASM & Pentest Autónomo',
+    title: { es: 'ArGos — EASM & Pentest Autónomo', en: 'ArGos — EASM & Autonomous Pentesting' },
     oneLiner: {
       es: 'Plataforma en Go que audita superficies expuestas con 15 oráculos DAST, diagramas Sankey, cumplimiento OWASP/NIST y copiloto IA.',
       en: 'Go platform auditing attack surfaces with 15 DAST oracles, Sankey flow maps, OWASP/NIST compliance, and an AI copilot.',
     },
     stack: ['Go', 'PostgreSQL', 'pgvector', 'MCP RBAC', 'Nuclei'],
     tabs: [
-      { label: 'Resumen SOC', url: 'argos.rubentorres.dev/soc', src: argosDash1, alt: 'Panel SOC de ArGos' },
-      { label: 'Flujo Sankey', url: 'argos.rubentorres.dev/surface', src: argosDash2, alt: 'Diagrama Sankey en ArGos' },
-      { label: 'OWASP / NIST', url: 'argos.rubentorres.dev/compliance', src: argosDash3, alt: 'Cumplimiento OWASP y NIST en ArGos' },
-      { label: 'Acceso', url: 'argos.rubentorres.dev/login', src: argosLogin, alt: 'Login seguro de ArGos' },
+      { label: { es: 'Resumen SOC', en: 'SOC Overview' }, url: 'argos.rubentorres.dev/soc', src: argosDash1, alt: 'Panel SOC de ArGos' },
+      { label: { es: 'Flujo Sankey', en: 'Sankey Flow' }, url: 'argos.rubentorres.dev/surface', src: argosDash2, alt: 'Diagrama Sankey en ArGos' },
+      { label: { es: 'OWASP / NIST', en: 'OWASP / NIST' }, url: 'argos.rubentorres.dev/compliance', src: argosDash3, alt: 'Cumplimiento OWASP y NIST en ArGos' },
+      { label: { es: 'Acceso', en: 'Access' }, url: 'argos.rubentorres.dev/login', src: argosLogin, alt: 'Login seguro de ArGos' },
     ],
   },
   {
     id: 'firstspot',
     tag: { es: '1er Lugar · Rally Latam 2026', en: '1st Place · Latam Rally 2026' },
     badge: { es: 'Video Tour HD', en: 'HD Video Tour' },
-    title: 'FirstSpot — Mapas de Emergencia',
+    title: { es: 'FirstSpot — Mapas de Emergencia', en: 'FirstSpot — Emergency Response Maps' },
     oneLiner: {
       es: 'Plataforma geoespacial con PostGIS y Leaflet que prioriza zonas vulnerables en tiempo real para coordinación de emergencias.',
       en: 'Geospatial PostGIS + Leaflet platform prioritizing vulnerable areas in real time for emergency response.',
@@ -112,14 +112,14 @@ export const flagshipProjects: ProjectItem[] = [
     stack: ['FastAPI', 'PostGIS', 'Vue 3', 'Leaflet'],
     video: '/media/firstspot-demo.mp4',
     tabs: [
-      { label: 'Mapa de Calor', url: 'firstspot.rubentorres.dev/sonsonate', src: firstspotMap, alt: 'Mapa de calor geoespacial FirstSpot' },
+      { label: { es: 'Mapa de Calor', en: 'Heatmap' }, url: 'firstspot.rubentorres.dev/sonsonate', src: firstspotMap, alt: 'Mapa de calor geoespacial FirstSpot' },
     ],
   },
   {
     id: 'aafa',
     tag: { es: 'IEEE CONCAPAN XLIV 2026 · Autor Principal', en: 'IEEE CONCAPAN XLIV 2026 · First Author' },
     badge: { es: 'Demo en Video', en: 'Video Demo' },
-    title: 'AAFA — Privacidad Facial en Navegador',
+    title: { es: 'AAFA — Privacidad Facial en Navegador', en: 'AAFA — In-Browser Facial Privacy' },
     oneLiner: {
       es: 'IA open source en TensorFlow.js que estima edad y difumina rostros de menores localmente sin subir video a servidores.',
       en: 'Open-source TensorFlow.js AI estimating age and blurring minors’ faces locally without uploading video.',
@@ -127,20 +127,20 @@ export const flagshipProjects: ProjectItem[] = [
     stack: ['Vue 3', 'TensorFlow.js', 'Edge AI', 'TypeScript'],
     video: '/media/aafa-demo.mp4',
     tabs: [
-      { label: 'Modo en Vivo', url: 'aafa.rubentorres.dev/live', src: aafaLive, alt: 'Interfaz en vivo de AAFA' },
+      { label: { es: 'Modo en Vivo', en: 'Live Mode' }, url: 'aafa.rubentorres.dev/live', src: aafaLive, alt: 'Interfaz en vivo de AAFA' },
     ],
   },
   {
     id: 'genko',
     tag: { es: 'Cursor Buildathon 2026', en: 'Cursor Buildathon 2026' },
-    title: 'Genko — MCP Gateway & UCP SDK',
+    title: { es: 'Genko — MCP Gateway & UCP SDK', en: 'Genko — MCP Gateway & UCP SDK' },
     oneLiner: {
       es: 'Puente multi-tenant que conecta comercios UCP con agentes de IA mediante protocolo MCP y pagos exactos.',
       en: 'Multi-tenant gateway connecting UCP merchants with AI agents over MCP with exact minor-unit settlement.',
     },
     stack: ['MCP', 'UCP', 'Python SDK', 'TypeScript'],
     tabs: [
-      { label: 'Arquitectura', url: 'genko.rubentorres.dev', src: genkoHero, alt: 'Plataforma Genko MCP Gateway' },
+      { label: { es: 'Arquitectura', en: 'Architecture' }, url: 'genko.rubentorres.dev', src: genkoHero, alt: 'Plataforma Genko MCP Gateway' },
     ],
   },
 ];
@@ -149,46 +149,46 @@ export const moreProjects: ProjectItem[] = [
   {
     id: 'censo',
     tag: { es: 'Civic Tech · Datos Censurados', en: 'Civic Tech · Redacted Demo' },
-    title: 'Sistema de Censo Comunitario',
+    title: { es: 'Sistema de Censo Comunitario', en: 'Community Census System' },
     oneLiner: {
       es: 'Dashboard ejecutivo con pirámide poblacional, gestión de hogares y alertas automáticas de vencimiento de DUI.',
       en: 'Executive dashboard with population pyramid, household registry, and automated ID expiration alerts.',
     },
-    stack: ['Full-Stack', 'PostgreSQL', 'Reportes'],
-    tabs: [{ label: 'Resumen', url: 'censo.local/resumen', src: censoActualizado, alt: 'Dashboard del Sistema de Censo Comunitario' }],
+    stack: ['Full-Stack', 'PostgreSQL', 'Analytics'],
+    tabs: [{ label: { es: 'Resumen', en: 'Overview' }, url: 'censo.local/resumen', src: censoActualizado, alt: 'Dashboard del Sistema de Censo Comunitario' }],
   },
   {
     id: 'grafana',
     tag: { es: 'IA Industrial · IIoT', en: 'Industrial AI · IIoT' },
-    title: 'Telemetría Industrial en Grafana',
+    title: { es: 'Telemetría Industrial en Grafana', en: 'Industrial Telemetry in Grafana' },
     oneLiner: {
       es: 'Monitoreo en vivo de sensores de manufactura sobre MQTT/Modbus con detección de anomalías.',
       en: 'Live monitoring of manufacturing sensors over MQTT/Modbus with anomaly detection.',
     },
     stack: ['Grafana', 'Python', 'MQTT', 'Docker'],
-    tabs: [{ label: 'Grafana', url: 'telemetry.industrial', src: grafanaMonitoring, alt: 'Tablero industrial en Grafana' }],
+    tabs: [{ label: { es: 'Grafana', en: 'Grafana' }, url: 'telemetry.industrial', src: grafanaMonitoring, alt: 'Tablero industrial en Grafana' }],
   },
   {
     id: 'chatbot',
     tag: { es: 'Agentes LLM · RAG', en: 'LLM Agents · RAG' },
-    title: 'Asistente Conversacional Industrial',
+    title: { es: 'Asistente Conversacional Industrial', en: 'Industrial Conversational Assistant' },
     oneLiner: {
       es: 'Chatbot conectado a pipelines RAG y n8n para consultar registros operativos en lenguaje natural.',
       en: 'Chatbot wired to RAG pipelines and n8n to query operational logs in natural language.',
     },
     stack: ['LangChain', 'FastAPI', 'n8n', 'pgvector'],
-    tabs: [{ label: 'Chat', url: 'assistant.industrial', src: chatbotIa, alt: 'Interfaz de chatbot industrial con IA' }],
+    tabs: [{ label: { es: 'Chat', en: 'Chat' }, url: 'assistant.industrial', src: chatbotIa, alt: 'Interfaz de chatbot industrial con IA' }],
   },
   {
     id: 'scara',
     tag: { es: 'Robótica · IEEE CONESCAPAN 2025', en: 'Robotics · IEEE CONESCAPAN 2025' },
-    title: 'Control para Robot SCARA',
+    title: { es: 'Control para Robot SCARA', en: 'SCARA Robot Control System' },
     oneLiner: {
       es: 'Interfaz de cinemática y control de ejes para ensamblaje automatizado (Autor Principal IEEE).',
       en: 'Kinematics and axis-control UI for automated assembly (IEEE First Author).',
     },
     stack: ['Robotics', 'Python', 'Kinematics'],
-    tabs: [{ label: 'Control SCARA', url: 'scara.ieee-2025', src: scaraRobot, alt: 'Sistema de control del robot SCARA' }],
+    tabs: [{ label: { es: 'Control SCARA', en: 'SCARA Control' }, url: 'scara.ieee-2025', src: scaraRobot, alt: 'Sistema de control del robot SCARA' }],
   },
 ];
 
@@ -336,19 +336,19 @@ export const badges: BadgeItem[] = [
 
 export const timeline = [
   {
-    period: 'Ago 2025 — Presente',
+    period: { es: 'Ago 2025 — Presente', en: 'Aug 2025 — Present' },
     role: { es: 'Ingeniero de Inteligencia Artificial', en: 'Artificial Intelligence Engineer' },
     org: 'SARA Robotics · San Salvador',
     note: { es: 'RAG (pgvector + RBAC), YOLO/PyTorch, FastAPI/Django, Docker y Grafana.', en: 'RAG (pgvector + RBAC), YOLO/PyTorch, FastAPI/Django, Docker & Grafana.' },
   },
   {
-    period: 'Feb 2026 — Presente',
+    period: { es: 'Feb 2026 — Presente', en: 'Feb 2026 — Present' },
     role: { es: 'Laboratorios SOC / CERT', en: 'SOC / CERT Operations' },
     org: 'IRSI — Information Risk & Security Institute',
     note: { es: 'Stellar Cyber XDR, Elastic + Sysmon, Sophos Intercept X e ISO 27001.', en: 'Stellar Cyber XDR, Elastic + Sysmon, Sophos Intercept X & ISO 27001.' },
   },
   {
-    period: '2025 — Presente',
+    period: { es: '2025 — Presente', en: '2025 — Present' },
     role: { es: 'Instructor STEAM & Coautor IEEE', en: 'STEAM Instructor & IEEE Co-author' },
     org: 'STEAM Robotics Academy',
     note: { es: 'Formación técnica en robótica e IA aplicada (AIBOT, IEEE LAEDC 2025).', en: 'Technical instruction in robotics & AI (AIBOT, IEEE LAEDC 2025).' },
@@ -365,8 +365,8 @@ export const publications = [
 ];
 
 export const verifiedCerts = [
-  { name: 'Certified LLM Security Expert (CLLMSE)', issuer: 'Red Team Leaders · 2026', url: 'https://courses.redteamleaders.com/exam-completion/37149d47228604e0' },
-  { name: 'Claude Code in Action', issuer: 'Anthropic · 2026', url: 'https://verify.skilljar.com/c/8ngd5po6ns2r' },
-  { name: 'Técnico en Seguridad Informática (65 h)', issuer: 'Capacítate · 2025', url: 'https://capacitateparaelempleo.org/verifica/5ba2a11e-a6a2-456c-bea6-4f7896d5c94f/e8e9f3cb-5cea-4efc-9c6b-3edd8d290c24' },
-  { name: 'ISO 27001 & Peritaje Forense (CSI)', issuer: 'Hacker Mentor · 2026', url: LINKS.dossier },
+  { name: { es: 'Certified LLM Security Expert (CLLMSE)', en: 'Certified LLM Security Expert (CLLMSE)' }, issuer: 'Red Team Leaders · 2026', url: 'https://courses.redteamleaders.com/exam-completion/37149d47228604e0' },
+  { name: { es: 'Claude Code in Action', en: 'Claude Code in Action' }, issuer: 'Anthropic · 2026', url: 'https://verify.skilljar.com/c/8ngd5po6ns2r' },
+  { name: { es: 'Técnico en Seguridad Informática (65 h)', en: 'Information Security Technician (65 h)' }, issuer: 'Capacítate · 2025', url: 'https://capacitateparaelempleo.org/verifica/5ba2a11e-a6a2-456c-bea6-4f7896d5c94f/e8e9f3cb-5cea-4efc-9c6b-3edd8d290c24' },
+  { name: { es: 'ISO 27001 & Peritaje Forense (CSI)', en: 'ISO 27001 & Digital Forensics (CSI)' }, issuer: 'Hacker Mentor · 2026', url: LINKS.dossier },
 ];

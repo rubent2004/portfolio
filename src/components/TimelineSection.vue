@@ -48,7 +48,7 @@ defineProps<{
               class="relative"
             >
               <span class="absolute -left-[29px] top-2 h-2.5 w-2.5 rounded-full bg-[#E0B252] ring-4 ring-[#0A0B0E]" aria-hidden="true"></span>
-              <p class="font-mono text-xs text-[#E0B252]">{{ item.period }}</p>
+              <p class="font-mono text-xs text-[#E0B252]">{{ item.period[lang] }}</p>
               <h3 class="mt-1.5 text-xl font-semibold text-[#F5F5F7]">{{ item.role[lang] }}</h3>
               <p class="text-sm font-medium text-[#D4D6DC]">{{ item.org }}</p>
               <p class="mt-2 text-base text-[#D4D6DC] leading-relaxed">{{ item.note[lang] }}</p>

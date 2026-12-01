@@ -147,7 +147,7 @@ function onPointerUp(e: PointerEvent) {
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Motion
             v-for="(cert, idx) in verifiedCerts"
-            :key="cert.name"
+            :key="cert.name.es"
             as="a"
             :initial="{ opacity: 0, y: 22 }"
             :while-in-view="{ opacity: 1, y: 0 }"
@@ -160,7 +160,7 @@ function onPointerUp(e: PointerEvent) {
           >
             <BadgeCheck class="h-7 w-7 text-[#E0B252]" aria-hidden="true" />
             <div class="flex-1">
-              <h4 class="text-lg font-semibold text-[#F5F5F7] leading-snug text-balance">{{ cert.name }}</h4>
+              <h4 class="text-lg font-semibold text-[#F5F5F7] leading-snug text-balance">{{ cert.name[lang] }}</h4>
               <p class="mt-1.5 text-sm text-[#D4D6DC]">{{ cert.issuer }}</p>
             </div>
             <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E0B252] group-hover:text-[#F2CB78]">

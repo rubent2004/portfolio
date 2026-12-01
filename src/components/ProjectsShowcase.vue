@@ -88,7 +88,7 @@ watch(activeIdx, () => {
 function inspectProject(project: ProjectItem, forceVideo = false) {
   const tab = tabOf(project);
   emit('openLightbox', {
-    title: project.title,
+    title: project.title[props.lang],
     subtitle: project.oneLiner[props.lang],
     src: tab.src,
     video: forceVideo ? project.video : undefined,
@@ -140,7 +140,7 @@ function inspectProject(project: ProjectItem, forceVideo = false) {
                   class="font-medium transition-colors"
                   :class="activeIdx === group.offset + idx ? 'text-[#F5F5F7]' : 'text-[#A9ADB8] group-hover:text-[#F5F5F7]'"
                 >
-                  {{ project.title.split(' — ')[0] }}
+                  {{ project.title[lang].split(' — ')[0] }}
                 </span>
               </button>
             </li>
@@ -172,10 +172,10 @@ function inspectProject(project: ProjectItem, forceVideo = false) {
                 v-if="project.tabs.length > 1"
                 class="flex items-center justify-between gap-3 border-b border-white/10 bg-[#0D0F14] px-3 py-2.5 sm:px-4"
               >
-                <div class="flex min-w-0 items-center gap-1 overflow-x-auto" role="tablist" :aria-label="project.title">
+                <div class="flex min-w-0 items-center gap-1 overflow-x-auto" role="tablist" :aria-label="project.title[lang]">
                   <button
                     v-for="(tab, tIdx) in project.tabs"
-                    :key="tab.label"
+                    :key="tab.url"
                     type="button"
                     role="tab"
                     :aria-selected="(activeTabs[project.id] ?? 0) === tIdx"
@@ -187,7 +187,7 @@ function inspectProject(project: ProjectItem, forceVideo = false) {
                         : 'text-[#D4D6DC] hover:text-white hover:bg-white/5'
                     "
                   >
-                    {{ tab.label }}
+                    {{ tab.label[lang] }}
                   </button>
                 </div>
                 <div class="hidden sm:flex items-center gap-1.5 shrink-0">
@@ -217,7 +217,7 @@ function inspectProject(project: ProjectItem, forceVideo = false) {
               <button
                 type="button"
                 @click="inspectProject(project, Boolean(project.video))"
-                :aria-label="`${project.video ? (lang === 'es' ? 'Reproducir demo' : 'Play demo') : (lang === 'es' ? 'Ampliar' : 'Inspect')}: ${project.title}`"
+                :aria-label="`${project.video ? (lang === 'es' ? 'Reproducir demo' : 'Play demo') : (lang === 'es' ? 'Ampliar' : 'Inspect')}: ${project.title[lang]}`"
                 class="relative block w-full aspect-[16/10] overflow-hidden bg-[#07080A] p-2 sm:p-4 cursor-pointer text-left"
               >
                 <AnimatePresence mode="wait">
@@ -260,7 +260,7 @@ function inspectProject(project: ProjectItem, forceVideo = false) {
               <div class="border-t border-white/10 px-5 py-4 sm:px-7 sm:py-6 space-y-2">
                 <p class="text-sm font-medium text-[#E0B252]">{{ project.tag[lang] }}</p>
                 <h3 class="font-serif text-xl sm:text-[1.75rem] font-semibold text-[#F5F5F7] text-balance">
-                  {{ project.title }}
+                  {{ project.title[lang] }}
                 </h3>
                 <p class="text-[0.95rem] sm:text-base text-[#D4D6DC] leading-relaxed">{{ project.oneLiner[lang] }}</p>
                 <p class="pt-2 font-mono text-xs text-[#A9ADB8]">{{ project.stack.join(' · ') }}</p>

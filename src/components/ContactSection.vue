@@ -114,7 +114,7 @@ async function copyEmail() {
             </a>
 
             <a
-              :href="LINKS.cv"
+              :href="LINKS.cv[lang]"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#E0B252]/55 bg-[#0A0B0E]/80 px-4 py-3 text-[0.95rem] sm:text-base font-medium text-[#E0B252] hover:bg-[#E0B252]/15 transition-colors"
@@ -186,12 +186,12 @@ async function copyEmail() {
               </a>
             </li>
             <li>
-              <a :href="LINKS.cv" target="_blank" rel="noopener noreferrer" class="hover:text-[#E0B252] transition-colors">
+              <a :href="LINKS.cv[lang]" target="_blank" rel="noopener noreferrer" class="hover:text-[#E0B252] transition-colors">
                 {{ lang === 'es' ? 'Currículum Vitae (PDF en Drive)' : 'Resume (PDF on Drive)' }}
               </a>
             </li>
             <li>
-              <a :href="LINKS.dossier" target="_blank" rel="noopener noreferrer" class="hover:text-[#E0B252] transition-colors">
+              <a :href="LINKS.dossier[lang]" target="_blank" rel="noopener noreferrer" class="hover:text-[#E0B252] transition-colors">
                 {{ lang === 'es' ? 'Título Universitario y Atestados' : 'Engineering Degree & Dossier' }}
               </a>
             </li>

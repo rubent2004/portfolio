@@ -4,6 +4,7 @@ import { Motion } from 'motion-v';
 import { BadgeCheck, ChevronLeft, ChevronRight, ExternalLink, FileText, QrCode } from 'lucide-vue-next';
 import { badges, verifiedCerts, LINKS, type Lang } from '../data/portfolio';
 import qrAtestados from '../assets/qr-atestados.svg';
+import qrAtestadosEn from '../assets/qr-atestados-en.svg';
 
 defineProps<{
   lang: Lang;
@@ -124,7 +125,7 @@ function onPointerUp(e: PointerEvent) {
         </div>
 
         <a
-          :href="LINKS.dossier"
+          :href="LINKS.dossier[lang]"
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-[#E0B252]/55 bg-[#E0B252]/10 px-5 py-2.5 text-sm font-semibold text-[#E0B252] hover:bg-[#E0B252] hover:text-[#0A0B0E] transition-colors"
@@ -152,7 +153,7 @@ function onPointerUp(e: PointerEvent) {
             :while-in-view="{ opacity: 1, y: 0 }"
             :in-view-options="{ once: true, amount: 0.5 }"
             :transition="{ duration: 0.55, delay: idx * 0.09, ease: [0.22, 1, 0.36, 1] }"
-            :href="cert.url"
+            :href="typeof cert.url === 'string' ? cert.url : cert.url[lang]"
             target="_blank"
             rel="noopener noreferrer"
             class="group flex flex-col gap-5 rounded-2xl border border-[#E0B252]/30 bg-[#12141A]/90 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.45)] transition-colors hover:border-[#E0B252]/70"
@@ -300,14 +301,14 @@ function onPointerUp(e: PointerEvent) {
         <div class="grid gap-8 lg:grid-cols-12 items-center">
           <div class="lg:col-span-4 flex justify-center">
             <a
-              :href="LINKS.dossier"
+              :href="LINKS.dossier[lang]"
               target="_blank"
               rel="noopener noreferrer"
               :aria-label="lang === 'es' ? 'Escanear o abrir QR de atestados en Google Drive' : 'Scan or open attestations QR on Google Drive'"
               class="group block rounded-2xl bg-white p-4 sm:p-5 shadow-[0_20px_50px_rgba(224,178,82,0.22)] ring-2 ring-[#E0B252]/60 transition-transform duration-300 hover:scale-[1.03]"
             >
               <img
-                :src="qrAtestados"
+                :src="lang === 'en' ? qrAtestadosEn : qrAtestados"
                 :alt="lang === 'es' ? 'Código QR hacia Título Universitario y Atestados en Google Drive' : 'QR code to University Degree and Attestations on Google Drive'"
                 loading="lazy"
                 class="h-44 w-44 sm:h-52 sm:w-52 object-contain"
@@ -335,7 +336,7 @@ function onPointerUp(e: PointerEvent) {
 
             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-1">
               <a
-                :href="LINKS.dossier"
+                :href="LINKS.dossier[lang]"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#E0B252] px-6 py-3 text-base font-semibold text-[#0A0B0E] hover:bg-[#F2CB78] transition-colors"
@@ -345,7 +346,7 @@ function onPointerUp(e: PointerEvent) {
               </a>
 
               <a
-                :href="LINKS.cv"
+                :href="LINKS.cv[lang]"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/25 bg-[#12141A]/80 px-5 py-3 text-base font-medium text-[#F5F5F7] hover:border-[#E0B252] hover:text-[#E0B252] transition-colors"

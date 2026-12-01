@@ -90,7 +90,7 @@ onUnmounted(() => {
             <!-- Direct, labelled links: what a recruiter looks for next -->
             <div class="pt-6 border-t border-white/10 flex flex-wrap items-center gap-3">
               <a
-                :href="LINKS.cv"
+                :href="LINKS.cv[lang]"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#E0B252] px-5 py-2.5 text-sm font-semibold text-[#0A0B0E] transition-colors hover:bg-[#F2CB78]"

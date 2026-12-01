@@ -73,7 +73,7 @@ defineProps<{
             <ArrowDown class="w-4 h-4" />
           </a>
           <a
-            :href="LINKS.cv"
+            :href="LINKS.cv[lang]"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-[#E0B252]/60 bg-[#0A0B0E]/70 px-6 py-3 text-base font-medium text-[#E0B252] hover:bg-[#E0B252]/15 transition-colors"
@@ -82,7 +82,7 @@ defineProps<{
             <span>{{ lang === 'es' ? 'Ver CV' : 'Resume' }}</span>
           </a>
           <a
-            :href="LINKS.dossier"
+            :href="LINKS.dossier[lang]"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/20 bg-[#0A0B0E]/70 px-5 py-3 text-base font-medium text-[#F5F5F7] hover:border-white/45 transition-colors"

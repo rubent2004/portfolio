@@ -54,8 +54,14 @@ export const LINKS = {
   email: 'rtorres.plus25@gmail.com',
   github: 'https://github.com/rubent2004',
   linkedin: 'https://www.linkedin.com/in/rubent2004',
-  cv: 'https://drive.google.com/file/d/1SjvBUmwe_JDKsAl0dqNEa3ki5umaY6jU/view?usp=sharing',
-  dossier: 'https://drive.google.com/file/d/1Y1eqKkMgTRgxs7yIpxJ-PBU4opq2wlk9/view?usp=sharing',
+  cv: {
+    es: 'https://drive.google.com/file/d/1SjvBUmwe_JDKsAl0dqNEa3ki5umaY6jU/view?usp=sharing',
+    en: 'https://drive.google.com/file/d/1Ppphk0VE3VoYL9IJfGaMTEHvt0ub1wQq/view?usp=sharing',
+  },
+  dossier: {
+    es: 'https://drive.google.com/file/d/1Y1eqKkMgTRgxs7yIpxJ-PBU4opq2wlk9/view?usp=sharing',
+    en: 'https://drive.google.com/file/d/1LxncmeIFhqyjX3gS0xP7HIF7hNK82ga-/view?usp=sharing',
+  },
 };
 
 export interface ProjectTab {

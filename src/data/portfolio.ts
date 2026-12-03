@@ -1,7 +1,7 @@
 import speakerPhoto from '../assets/photos/concapan-speaker.webp';
 import speakerPhotoSmall from '../assets/photos/concapan-speaker-1200.webp';
 import portraitPhoto from '../assets/photos/conference-portrait.webp';
-import executivePhoto from '../assets/photos/executive-portrait.webp';
+import executivePhoto from '../assets/photos/foto-estudio.jpeg';
 import sectionBgPhoto from '../assets/photos/seccion-bg.webp';
 
 import argosDash1 from '../assets/projects/argos-dash-1.webp';

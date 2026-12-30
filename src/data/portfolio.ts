@@ -38,6 +38,12 @@ import irsiSeguridadInfo from '../assets/badges/irsi-seguridad-info.webp';
 import irsiAdminProyectos from '../assets/badges/irsi-admin-proyectos.webp';
 import irsiCloud from '../assets/badges/irsi-cloud.webp';
 
+import certIrsiGuardian from '../assets/certs/cert-irsi-guardian.webp';
+import certCllmse from '../assets/certs/cert-cllmse.webp';
+import certClaudeCode from '../assets/certs/cert-claude-code.webp';
+import certCapacitate from '../assets/certs/cert-capacitate.webp';
+import certIso27001 from '../assets/certs/cert-iso27001.webp';
+
 export type Lang = 'es' | 'en';
 
 export const PHOTOS = {
@@ -369,9 +375,9 @@ export const publications = [
 ];
 
 export const verifiedCerts = [
-  { name: { es: 'Certificación en Ciberseguridad — Cybersecurity Guardian (660 h)', en: 'Cybersecurity Certification — Cybersecurity Guardian (660 h)' }, issuer: 'IRSI & SISAP · 2026', url: 'https://v.pok.tech/r/7d9a8afb-d46f-48ed-aff8-92fb79e462a8' },
-  { name: { es: 'Certified LLM Security Expert (CLLMSE)', en: 'Certified LLM Security Expert (CLLMSE)' }, issuer: 'Red Team Leaders · 2026', url: 'https://courses.redteamleaders.com/exam-completion/37149d47228604e0' },
-  { name: { es: 'Claude Code in Action', en: 'Claude Code in Action' }, issuer: 'Anthropic · 2026', url: 'https://verify.skilljar.com/c/8ngd5po6ns2r' },
-  { name: { es: 'Técnico en Seguridad Informática (65 h)', en: 'Information Security Technician (65 h)' }, issuer: 'Capacítate · 2025', url: 'https://capacitateparaelempleo.org/verifica/5ba2a11e-a6a2-456c-bea6-4f7896d5c94f/e8e9f3cb-5cea-4efc-9c6b-3edd8d290c24' },
-  { name: { es: 'ISO 27001 & Peritaje Forense (CSI)', en: 'ISO 27001 & Digital Forensics (CSI)' }, issuer: 'Hacker Mentor · 2026', url: LINKS.dossier },
+  { name: { es: 'Certificación en Ciberseguridad — Cybersecurity Guardian (660 h)', en: 'Cybersecurity Certification — Cybersecurity Guardian (660 h)' }, issuer: 'IRSI & SISAP · 2026', url: 'https://v.pok.tech/r/7d9a8afb-d46f-48ed-aff8-92fb79e462a8', preview: certIrsiGuardian },
+  { name: { es: 'Certified LLM Security Expert (CLLMSE)', en: 'Certified LLM Security Expert (CLLMSE)' }, issuer: 'Red Team Leaders · 2026', url: 'https://courses.redteamleaders.com/exam-completion/37149d47228604e0', preview: certCllmse },
+  { name: { es: 'Claude Code in Action', en: 'Claude Code in Action' }, issuer: 'Anthropic · 2026', url: 'https://verify.skilljar.com/c/8ngd5po6ns2r', preview: certClaudeCode },
+  { name: { es: 'Técnico en Seguridad Informática (65 h)', en: 'Information Security Technician (65 h)' }, issuer: 'Capacítate · 2025', url: 'https://capacitateparaelempleo.org/verifica/5ba2a11e-a6a2-456c-bea6-4f7896d5c94f/e8e9f3cb-5cea-4efc-9c6b-3edd8d290c24', preview: certCapacitate },
+  { name: { es: 'ISO 27001 & Peritaje Forense (CSI)', en: 'ISO 27001 & Digital Forensics (CSI)' }, issuer: 'Hacker Mentor · 2026', url: LINKS.dossier, preview: certIso27001 },
 ];

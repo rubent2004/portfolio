@@ -156,17 +156,34 @@ function onPointerUp(e: PointerEvent) {
             :href="typeof cert.url === 'string' ? cert.url : cert.url[lang]"
             target="_blank"
             rel="noopener noreferrer"
-            class="group flex flex-col gap-5 rounded-2xl border border-[#E0B252]/30 bg-[#12141A]/90 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.45)] transition-colors hover:border-[#E0B252]/70"
+            class="group relative isolate overflow-hidden flex flex-col rounded-2xl border border-[#E0B252]/30 bg-[#12141A]/90 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.45)] transition-all duration-300 hover:border-[#E0B252]/75"
           >
-            <BadgeCheck class="h-7 w-7 text-[#E0B252]" aria-hidden="true" />
-            <div class="flex-1">
-              <h4 class="text-lg font-semibold text-[#F5F5F7] leading-snug text-balance">{{ cert.name[lang] }}</h4>
-              <p class="mt-1.5 text-sm text-[#D4D6DC]">{{ cert.issuer }}</p>
+            <img
+              :src="cert.preview"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center scale-110 blur-[5px] opacity-30 transition-all duration-500 ease-out group-hover:scale-105 group-hover:blur-[2px] group-hover:opacity-45"
+            />
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0A0B0E]/82 via-[#12141A]/74 to-[#0A0B0E]/90 backdrop-blur-[2px] transition-opacity duration-500 group-hover:opacity-85"
+            ></div>
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10"
+            ></div>
+            <div class="relative z-10 flex flex-1 flex-col gap-5">
+              <BadgeCheck class="h-7 w-7 text-[#E0B252] drop-shadow-[0_2px_10px_rgba(224,178,82,0.35)]" aria-hidden="true" />
+              <div class="flex-1">
+                <h4 class="text-lg font-semibold text-[#F5F5F7] leading-snug text-balance">{{ cert.name[lang] }}</h4>
+                <p class="mt-1.5 text-sm text-[#D4D6DC]">{{ cert.issuer }}</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E0B252] group-hover:text-[#F2CB78]">
+                {{ lang === 'es' ? 'Verificar credencial' : 'Verify credential' }}
+                <ExternalLink class="w-3.5 h-3.5" />
+              </span>
             </div>
-            <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E0B252] group-hover:text-[#F2CB78]">
-              {{ lang === 'es' ? 'Verificar credencial' : 'Verify credential' }}
-              <ExternalLink class="w-3.5 h-3.5" />
-            </span>
           </Motion>
         </div>
       </div>

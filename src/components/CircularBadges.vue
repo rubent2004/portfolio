@@ -163,23 +163,23 @@ function onPointerUp(e: PointerEvent) {
               alt=""
               aria-hidden="true"
               loading="lazy"
-              class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center scale-110 blur-[5px] opacity-30 transition-all duration-500 ease-out group-hover:scale-105 group-hover:blur-[2px] group-hover:opacity-45"
+              class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center scale-105 blur-[2px] saturate-125 opacity-65 transition-all duration-500 ease-out group-hover:scale-100 group-hover:blur-[0.5px] group-hover:opacity-85"
             />
             <div
               aria-hidden="true"
-              class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0A0B0E]/82 via-[#12141A]/74 to-[#0A0B0E]/90 backdrop-blur-[2px] transition-opacity duration-500 group-hover:opacity-85"
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0B0E]/82 via-[#0A0B0E]/48 to-[#0A0B0E]/22 backdrop-blur-[1.5px] transition-opacity duration-500 group-hover:opacity-75"
             ></div>
             <div
               aria-hidden="true"
-              class="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10"
+              class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(255,255,255,0.16),transparent_55%)] rounded-2xl ring-1 ring-inset ring-white/20"
             ></div>
             <div class="relative z-10 flex flex-1 flex-col gap-5">
-              <BadgeCheck class="h-7 w-7 text-[#E0B252] drop-shadow-[0_2px_10px_rgba(224,178,82,0.35)]" aria-hidden="true" />
+              <BadgeCheck class="h-7 w-7 text-[#E0B252] drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]" aria-hidden="true" />
               <div class="flex-1">
-                <h4 class="text-lg font-semibold text-[#F5F5F7] leading-snug text-balance">{{ cert.name[lang] }}</h4>
-                <p class="mt-1.5 text-sm text-[#D4D6DC]">{{ cert.issuer }}</p>
+                <h4 class="text-lg font-semibold text-[#F5F5F7] leading-snug text-balance [text-shadow:0_2px_10px_rgba(0,0,0,0.9)]">{{ cert.name[lang] }}</h4>
+                <p class="mt-1.5 text-sm font-medium text-[#E8EAF0] [text-shadow:0_1px_8px_rgba(0,0,0,0.95)]">{{ cert.issuer }}</p>
               </div>
-              <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E0B252] group-hover:text-[#F2CB78]">
+              <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#F2CB78] drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] group-hover:text-white">
                 {{ lang === 'es' ? 'Verificar credencial' : 'Verify credential' }}
                 <ExternalLink class="w-3.5 h-3.5" />
               </span>

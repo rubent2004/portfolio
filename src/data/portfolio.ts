@@ -26,6 +26,8 @@ import googleLlm from '../assets/badges/google-llm.webp';
 import googleResponsibleAi from '../assets/badges/google-responsible-ai.webp';
 import googleVertexAi from '../assets/badges/google-vertex-ai.webp';
 import googleAiPrinciples from '../assets/badges/google-ai-principles.webp';
+import irsiCybersecurityGuardian from '../assets/badges/irsi-cybersecurity-guardian.webp';
+import irsiCert from '../assets/badges/irsi-cert.webp';
 import irsiCiberseguridad from '../assets/badges/irsi-ciberseguridad.webp';
 import irsiRedes from '../assets/badges/irsi-redes.webp';
 import irsiVirtualizacion from '../assets/badges/irsi-virtualizacion.webp';
@@ -323,6 +325,8 @@ export const badges: BadgeItem[] = [
   { title: 'Introduction to Large Language Models', issuer: 'Google Cloud', category: 'Google Cloud', src: googleLlm },
   { title: 'Introduction to Responsible AI', issuer: 'Google Cloud', category: 'Google Cloud', src: googleResponsibleAi },
   { title: 'Applying AI Principles with Google Cloud', issuer: 'Google Cloud', category: 'Google Cloud', src: googleAiPrinciples },
+  { title: 'Cybersecurity Guardian (660 h)', issuer: 'IRSI & SISAP · Certificación', category: 'IRSI', src: irsiCybersecurityGuardian, verifyUrl: 'https://v.pok.tech/r/7d9a8afb-d46f-48ed-aff8-92fb79e462a8' },
+  { title: 'Especialidad CERT', issuer: 'IRSI · Especialidad', category: 'IRSI', src: irsiCert, verifyUrl: 'https://v.pok.tech/r/4846267d-13d2-4fbe-871f-6303b53915be' },
   { title: 'Fundamentos de Ciberseguridad', issuer: 'IRSI · CERT', category: 'IRSI', src: irsiCiberseguridad, verifyUrl: 'https://v.pok.tech/r/c6922560-9c70-4226-b8eb-aede156d6ce7' },
   { title: 'Seguridad de la Información', issuer: 'IRSI · CERT', category: 'IRSI', src: irsiSeguridadInfo, verifyUrl: 'https://v.pok.tech/r/e70d7566-eee5-4e5b-8d97-6107e9cdc3fe' },
   { title: 'Virtualización', issuer: 'IRSI · CERT', category: 'IRSI', src: irsiVirtualizacion, verifyUrl: 'https://v.pok.tech/r/abfee1c3-0e03-47a5-ace0-a1c793b0c5c7' },
@@ -342,10 +346,10 @@ export const timeline = [
     note: { es: 'RAG (pgvector + RBAC), YOLO/PyTorch, FastAPI/Django, Docker y Grafana.', en: 'RAG (pgvector + RBAC), YOLO/PyTorch, FastAPI/Django, Docker & Grafana.' },
   },
   {
-    period: { es: 'Feb 2026 — Presente', en: 'Feb 2026 — Present' },
-    role: { es: 'Laboratorios SOC / CERT', en: 'SOC / CERT Operations' },
+    period: { es: 'Feb 2026 — Nov 2026', en: 'Feb 2026 — Nov 2026' },
+    role: { es: 'Certificación en Ciberseguridad (SOC / CERT)', en: 'Cybersecurity Certification (SOC / CERT)' },
     org: 'IRSI — Information Risk & Security Institute',
-    note: { es: 'Stellar Cyber XDR, Elastic + Sysmon, Sophos Intercept X e ISO 27001.', en: 'Stellar Cyber XDR, Elastic + Sysmon, Sophos Intercept X & ISO 27001.' },
+    note: { es: '660 h sincrónicas: Stellar Cyber XDR, Elastic + Sysmon, Sophos Intercept X e ISO 27001.', en: '660 synchronous hours: Stellar Cyber XDR, Elastic + Sysmon, Sophos Intercept X & ISO 27001.' },
   },
   {
     period: { es: '2025 — Presente', en: '2025 — Present' },
@@ -365,6 +369,7 @@ export const publications = [
 ];
 
 export const verifiedCerts = [
+  { name: { es: 'Certificación en Ciberseguridad — Cybersecurity Guardian (660 h)', en: 'Cybersecurity Certification — Cybersecurity Guardian (660 h)' }, issuer: 'IRSI & SISAP · 2026', url: 'https://v.pok.tech/r/7d9a8afb-d46f-48ed-aff8-92fb79e462a8' },
   { name: { es: 'Certified LLM Security Expert (CLLMSE)', en: 'Certified LLM Security Expert (CLLMSE)' }, issuer: 'Red Team Leaders · 2026', url: 'https://courses.redteamleaders.com/exam-completion/37149d47228604e0' },
   { name: { es: 'Claude Code in Action', en: 'Claude Code in Action' }, issuer: 'Anthropic · 2026', url: 'https://verify.skilljar.com/c/8ngd5po6ns2r' },
   { name: { es: 'Técnico en Seguridad Informática (65 h)', en: 'Information Security Technician (65 h)' }, issuer: 'Capacítate · 2025', url: 'https://capacitateparaelempleo.org/verifica/5ba2a11e-a6a2-456c-bea6-4f7896d5c94f/e8e9f3cb-5cea-4efc-9c6b-3edd8d290c24' },

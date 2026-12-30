@@ -74,8 +74,8 @@ onUnmounted(() => {
               <p class="text-base sm:text-lg text-[#E2E4EA] leading-relaxed">
                 {{
                   lang === 'es'
-                    ? 'En SARA Robotics diseño pipelines RAG, visión por computadora y APIs seguras en Python y Docker. A la par, publico en IEEE y entreno defensa SOC/CERT en IRSI.'
-                    : 'At SARA Robotics I build RAG pipelines, computer vision, and secure Python/Docker APIs — alongside 6 IEEE papers and hands-on IRSI SOC/CERT defense.'
+                    ? 'En SARA Robotics diseño pipelines RAG, visión por computadora y APIs seguras en Python y Docker. A la par, publico en IEEE y cuento con la certificación en ciberseguridad SOC/CERT de IRSI (660 h).'
+                    : 'At SARA Robotics I build RAG pipelines, computer vision, and secure Python/Docker APIs — alongside 6 IEEE papers and an IRSI SOC/CERT cybersecurity certification (660 h).'
                 }}
               </p>
               <p class="text-sm sm:text-base text-[#E0B252] font-medium pt-1">

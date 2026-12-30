@@ -144,7 +144,7 @@ function onPointerUp(e: PointerEvent) {
           <span class="font-mono text-sm text-[#A9ADB8] tabular-nums">{{ verifiedCerts.length }}</span>
         </div>
 
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Motion
             v-for="(cert, idx) in verifiedCerts"
             :key="cert.name.es"
@@ -202,7 +202,7 @@ function onPointerUp(e: PointerEvent) {
             class="min-h-[40px] shrink-0 whitespace-nowrap rounded-xl px-3.5 sm:px-4 py-2 text-sm font-medium transition-colors cursor-pointer"
             :class="filter === 'Google Cloud' ? 'bg-[#E0B252] text-[#0A0B0E] font-semibold' : 'text-[#D4D6DC] hover:text-white'"
           >
-            Google Cloud (5)
+            Google Cloud ({{ badges.filter((b) => b.category === 'Google Cloud').length }})
           </button>
           <button
             type="button"
@@ -212,7 +212,7 @@ function onPointerUp(e: PointerEvent) {
             class="min-h-[40px] shrink-0 whitespace-nowrap rounded-xl px-3.5 sm:px-4 py-2 text-sm font-medium transition-colors cursor-pointer"
             :class="filter === 'IRSI' ? 'bg-[#E0B252] text-[#0A0B0E] font-semibold' : 'text-[#D4D6DC] hover:text-white'"
           >
-            IRSI CERT (9)
+            IRSI CERT ({{ badges.filter((b) => b.category === 'IRSI').length }})
           </button>
         </div>
 

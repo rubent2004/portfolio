@@ -43,6 +43,7 @@ import certCllmse from '../assets/certs/cert-cllmse.webp';
 import certClaudeCode from '../assets/certs/cert-claude-code.webp';
 import certCapacitate from '../assets/certs/cert-capacitate.webp';
 import certIso27001 from '../assets/certs/cert-iso27001.webp';
+import certGoogleCloudFoundations from '../assets/certs/cert-google-cloud-foundations.webp';
 
 export type Lang = 'es' | 'en';
 
@@ -380,4 +381,5 @@ export const verifiedCerts = [
   { name: { es: 'Claude Code in Action', en: 'Claude Code in Action' }, issuer: 'Anthropic · 2026', url: 'https://verify.skilljar.com/c/8ngd5po6ns2r', preview: certClaudeCode },
   { name: { es: 'Técnico en Seguridad Informática (65 h)', en: 'Information Security Technician (65 h)' }, issuer: 'Capacítate · 2025', url: 'https://capacitateparaelempleo.org/verifica/5ba2a11e-a6a2-456c-bea6-4f7896d5c94f/e8e9f3cb-5cea-4efc-9c6b-3edd8d290c24', preview: certCapacitate },
   { name: { es: 'ISO 27001 & Peritaje Forense (CSI)', en: 'ISO 27001 & Digital Forensics (CSI)' }, issuer: 'Hacker Mentor · 2026', url: LINKS.dossier, preview: certIso27001 },
+  { name: { es: 'Google Cloud Computing Foundations (40 h)', en: 'Google Cloud Computing Foundations (40 h)' }, issuer: 'Google Cloud & JA · 2024', url: LINKS.dossier, preview: certGoogleCloudFoundations },
 ];
